@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}
+    oluvchilar
+{% endblock %}
+{% block content %}
+<h1>barcha oluvchilar shu yerda</h1>
+<ol>
+    {% for i in oluvchilar %}
+            <li>
+        <a href="{% url 'detail_oluvchi' i.pk %}">
+                {{ i.nom }}
+                {{ i.narh }}
+        </a>
+            </li>
+    {% endfor %}
+</ol>
+{% endblock %}

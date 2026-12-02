@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 {% block title %}
     Home
-{% endbock %}
-{% bock content %}
+{% endblock %}
+{% block content %}
     Mening magazinim bo'limlari:
     <br>
     <form action="{% url 'mahsulotlar' %}">
@@ -11,7 +11,16 @@
         </button>
     </form>
     <br>
-    <a hreh="">
-        sotuvchilar
-    </a>
+    <form action="{% url 'sotuvchilar' %}">
+        <button>
+            sotuvchilar
+        </button>
+    </form>
+<br>
+    <form action="{% url 'oluvchilar' %}">
+        <button>
+            oluvchilar
+        </button>
+    </form>
+
 {% endblock %}
