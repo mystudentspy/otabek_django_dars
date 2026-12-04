@@ -4,14 +4,23 @@
 {% endblock %}
 {% block content %}
 <h1>barcha oluvchilar shu yerda</h1>
+<form>
+    <input type="search" name="search" value="{{ search }}">
+    <button>
+        qidir
+    </button>
+</form>
 <ol>
     {% for i in oluvchilar %}
             <li>
         <a href="{% url 'detail_oluvchi' i.pk %}">
-                {{ i.nom }}
-                {{ i.narh }}
+                {{ i.ism }}
         </a>
             </li>
+       {% empty %}
+        <h1>
+            topilmadi
+        </h1>
     {% endfor %}
 </ol>
 {% endblock %}

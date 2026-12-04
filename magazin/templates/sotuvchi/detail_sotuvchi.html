@@ -1,10 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
 
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}
+    Sotuvchi
+{% endblock %}
+{% block content %}
+<h1>{{ sotuvchi.ism }} haqida toliq info</h1>
+
+<h1>
+{{ sotuvchi.ism }}
+{{ sotuvchi.familya }}
+{{ sotuvchi.email }}
+</h1>
+<form action="{% url 'sotuvchilar' %}">
+    <button>
+        orqaga
+    </button>
+
+</form>
+
+{% endblock %}

@@ -4,6 +4,12 @@
 {% endblock %}
 {% block content %}
 <h1>barcha mahsulotlar shu yerda</h1>
+<form>
+    <input type="search" name="search" value="{{ search }}">
+    <button>
+        qidir
+    </button>
+</form>
 <ol>
     {% for i in mahsulotlar %}
             <li>
@@ -12,6 +18,10 @@
                 {{ i.narh }}
         </a>
             </li>
+    {% empty %}
+        <h1>
+            topilmadi
+        </h1>
     {% endfor %}
 </ol>
 {% endblock %}
