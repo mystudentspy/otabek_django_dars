@@ -13,5 +13,5 @@ urlpatterns = [
     path('sotuvchilar/', SotuvchiView.as_view(), name='sotuvchilar'),
     path('sotuvchilar/<int:pk>/', DetailSotuvchiView.as_view(), name='detail_sotuvchi'),
     path('oluvchilar/', OluvchiView.as_view(), name='oluvchilar'),
-    path('oluvchilar/<int:pk>/', DetailOluvchiView.as_view(), name='detail_oluvchi'),
+    path('oluvchilar/<int:pk>/', DetailOluvchiView.as_view(), name='detail_oluvchi')
 ]
