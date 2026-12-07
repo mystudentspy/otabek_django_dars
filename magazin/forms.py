@@ -1,7 +1,7 @@
 from django import forms
-from .models import Video
+from .models import Oluvchi
 
-class VideoForm(froms.ModelFrom):
+class OluvchForm(forms.ModelForm):
     class Meta:
-        model = Video
-        fields = ('matn', 'video')
+        model = Oluvchi
+        fields = ('ism', 'yosh', 'email')
