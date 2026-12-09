@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}
+    Create Sotuvchi
+{% endblock %}
+
+{% block content %}
+
+<h1>oluvchi yaratish</h1>
+
+<from method="post" enctype="multipart/form-deta">
+    {% csrf_token %}
+    {{ from.as_p }}
+    <button>
+        yaratish
+    </button>
+</from>
