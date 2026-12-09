@@ -7,10 +7,12 @@
 
 <h1>oluvchi yaratish</h1>
 
-<from method="post" enctype="multipart/form-deta">
+<form method="post" enctype="multipart/form-deta">
     {% csrf_token %}
-    {{ from.as_p }}
+    {{ form.as_p }}
     <button>
         yaratish
     </button>
-</from>
+</form>
+
+{% endblock %}

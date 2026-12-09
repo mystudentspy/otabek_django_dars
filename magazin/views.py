@@ -2,7 +2,7 @@ from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views import View
 from .models import Mahsulot, Sotuvchi, Oluvchi
-from .forms import OluvchForm
+from .forms import OluvchiForm, SotuvchiForm, Mahsulotform
 
 
 class HomeView(View):
@@ -41,6 +41,22 @@ class DetailMahsulotView(View):
                 "mahsulot": mahsulot,
             }
         )
+class CreateMahsulotView(View):
+    def get(self, request):
+        form = Mahsulotform()
+        return render(
+            request,
+            'mahsulot/create_mahsulot.html',
+            {
+                "form": form,
+            }
+        )
+    def post(self, request):
+        form = Mahsulotform(request.POST, request.FILES)
+        print(form.is_valid())
+        if form.is_valid():
+            form.save()
+            return redirect('mahsulot')
 
 
 class SotuvchiView(View):
@@ -71,6 +87,23 @@ class DetailSotuvchiView(View):
                 'sotuvchi': sotuvchi,
             }
         )
+class CreateSotuvchiView(View):
+    def get(self, request):
+        form = SotuvchiForm()
+        return render(
+            request,
+            'sotuvchilar/create_sotuvchi.html',
+            {
+                "form": form,
+            }
+        )
+    def post(self, request):
+        form = SotuvchiForm(request.POST, request.FILES)
+        print(form.is_valid())
+        if form.is_valid():
+            form.save()
+            return redirect('sotuvchilar')
+
 
 class OluvchiView(View):
     def get(self, request):
@@ -97,5 +130,27 @@ class DetailOluvchiView(View):
             'oluvchi/detail_oluvchi.html',
             {
                 'oluvchi': oluvchi,
+            }
+        )
+class CreateOluvchiView(View):
+    def get(self, request):
+        form = OluvchiForm()
+        return render(
+            request,
+            'oluvchi/create_oluvchi.html',
+            {
+                "form": form,
+            }
+        )
+    def post(self, request):
+        form = OluvchiForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('oluvchilar')
+        return render(
+            request,
+            'oluvchi/create_oluvchi.html',
+            {
+                "form": form,
             }
         )
