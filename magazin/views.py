@@ -53,10 +53,9 @@ class CreateMahsulotView(View):
         )
     def post(self, request):
         form = Mahsulotform(request.POST, request.FILES)
-        print(form.is_valid())
         if form.is_valid():
             form.save()
-            return redirect('mahsulot')
+            return redirect('mahsulotlar')
 
 
 class SotuvchiView(View):
