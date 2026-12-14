@@ -91,7 +91,7 @@ class CreateSotuvchiView(View):
         form = SotuvchiForm()
         return render(
             request,
-            'sotuvchilar/create_sotuvchi.html',
+            'sotuvchi/create_sotuvchi.html',
             {
                 "form": form,
             }
@@ -101,8 +101,14 @@ class CreateSotuvchiView(View):
         print(form.is_valid())
         if form.is_valid():
             form.save()
-            return redirect('sotuvchilar')
-
+        return redirect('sotuvchilar')
+        return render(
+            request,
+            'sotuvchi/create_sotuvchi.html',
+            {
+                "form": form,
+            }
+        )
 
 class OluvchiView(View):
     def get(self, request):

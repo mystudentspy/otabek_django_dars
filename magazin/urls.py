@@ -16,5 +16,8 @@ urlpatterns = [
     path('oluvchilar/<int:pk>/', DetailOluvchiView.as_view(), name='detail_oluvchi'),
     path('mahsulotlar/create/', CreateMahsulotView.as_view(), name='create_mahsulot'),
     path('sotuvchilar/create/', CreateSotuvchiView.as_view(), name='create_sotuvchi'),
-    path('oluvchilar/create/', CreateOluvchiView.as_view(), name='create_oluvchi')
+    path('oluvchilar/create/', CreateOluvchiView.as_view(), name='create_oluvchi'),
+    path('oluvchilar/<int:pk>/delete/',
+         DetailOluvchiView.as_view(),
+         name='detail_oluvchi'),
 ]

@@ -9,8 +9,9 @@
 
 <form method="post" enctype="multipart/form-deta">
     {% csrf_token %}
-    {{ from.as_p }}
+    {{ form.as_p }}
     <button>
         yaratish
     </button>
 </form>
+{% endblock %}
