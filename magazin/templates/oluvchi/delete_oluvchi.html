@@ -1,33 +1,17 @@
 {% extends 'base.html' %}
 {% block title %}
-    Oluvchi
+    Delete Oluvchi
 {% endblock %}
 {% block content %}
-<h1>{{ oluvchi.ism }} haqida toliq info</h1>
-
 <h1>
-
-ism: {{ oluvchi.ism }}
-    <br>
-email: {{ oluvchi.email }}
-    <br>
-
-yosh: {{ oluvchi.yosh }}
+    {{ oluvchi.ism }} ni o'chirish
 </h1>
 
-
-    <div style="display: flex; gap: 10px;">
-    <form action="{% url 'oluvchilar' %}">
-        <button type="submit">
-            orqaga
-        </button>
-    </form>
-
-    <a href="{% url 'delete_oluvchi' oluvchi.pk %}">
-        <button>
-            o'chirish
-        </button>
-    </a>
-</div>
+<form method="post">
+    {% csrf_token %}
+    <button>
+        delete
+    </button>
+</form>
 
 {% endblock %}

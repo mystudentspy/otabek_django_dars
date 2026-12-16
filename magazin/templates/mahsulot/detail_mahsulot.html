@@ -23,9 +23,18 @@
     {{ mahsulot.sotuvchi.yosh }}
     {{ mahsulot.sotuvchi.email }}
 </h2>
-<form action="{% url 'mahsulotlar' %}">
-    <button>
-        orqaga
-    </button>
-</form>
+
+    <div style="display: flex; gap: 10px;">
+    <form action="{% url 'mahsulotlar' %}">
+        <button type="submit">
+            orqaga
+        </button>
+    </form>
+
+    <a href="{% url 'delete_mahsulot' mahsulot.pk %}">
+        <button>
+            o'chirish
+        </button>
+    </a>
+</div>
 {% endblock %}

@@ -11,11 +11,20 @@
 {{ sotuvchi.familya }}
 {{ sotuvchi.email }}
 </h1>
-<form action="{% url 'sotuvchilar' %}">
-    <button>
-        orqaga
-    </button>
 
-</form>
+
+    <div style="display: flex; gap: 10px;">
+    <form action="{% url 'sotuvchilar' %}">
+        <button type="submit">
+            orqaga
+        </button>
+    </form>
+
+    <a href="{% url 'delete_sotuvchi' sotuvchi.pk %}">
+        <button>
+            o'chirish
+        </button>
+    </a>
+</div>
 
 {% endblock %}

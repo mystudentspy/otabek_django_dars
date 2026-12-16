@@ -159,3 +159,50 @@ class CreateOluvchiView(View):
                 "form": form,
             }
         )
+class DeleteMasulotView(View):
+    def get(self, request, pk):
+        mahsulot = get_object_or_404(Mahsulot, pk=pk)
+        return render(
+            request,
+            'mahsulot/delete_mahsulot.html',
+            {
+                'mahsulot': mahsulot,
+            }
+        )
+    def post(self, request, pk):
+        masulot = get_object_or_404(Mahsulot, pk=pk)
+        masulot.delete()
+        return redirect('mahsulotlar')
+
+
+
+class DeleteOluvchiView(View):
+    def get(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
+        return render(
+            request,
+            'oluvchi/delete_oluvchi.html',
+            {
+                'oluvchi': oluvchi,
+            }
+        )
+    def post(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
+        oluvchi.delete()
+        return redirect('oluvchilar')
+
+
+class DeleteSotuvchiView(View):
+    def get(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        return render(
+            request,
+            'sotuvchi/delete_sotuvchi.html',
+            {
+                'sotuvchi': sotuvchi,
+            }
+        )
+    def post(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        sotuvchi.delete()
+        return redirect('sotuvchilar')
