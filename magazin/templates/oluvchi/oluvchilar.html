@@ -1,12 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}
-   Delete Oluvchilar
+    Oluvchilar
 {% endblock %}
 {% block content %}
 <h1>barcha oluvchilar shu yerda</h1>
-
-
-
 <form>
     <input type="search" name="search" value="{{ search }}">
     <button>
@@ -18,9 +15,10 @@
             <li>
         <a href="{% url 'detail_oluvchi' i.pk %}">
                 {{ i.ism }}
+                {{ i.yosh }}
         </a>
             </li>
-       {% empty %}
+    {% empty %}
         <h1>
             topilmadi
         </h1>

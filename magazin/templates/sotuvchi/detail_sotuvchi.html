@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 {% block title %}
     Sotuvchi
@@ -13,7 +12,7 @@
 </h1>
 
 
-    <div style="display: flex; gap: 10px;">
+<div style="display: flex; gap: 10px;">
     <form action="{% url 'sotuvchilar' %}">
         <button type="submit">
             orqaga
@@ -25,6 +24,11 @@
             o'chirish
         </button>
     </a>
-</div>
+        <a href="{% url 'update_sotuvchi' sotuvchi.pk %}">
+                <button>
+                    edit
+                </button>
+            <a/>
+<div/>
 
 {% endblock %}

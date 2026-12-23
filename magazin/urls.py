@@ -1,9 +1,9 @@
 from django.urls import path
 from .views import (
     HomeView,
-    MahsulotView, DetailMahsulotView, CreateMahsulotView, DeleteMasulotView,
-    SotuvchiView, DetailSotuvchiView, CreateSotuvchiView, DeleteSotuvchiView,
-    OluvchiView, DetailOluvchiView, CreateOluvchiView, DeleteOluvchiView
+    MahsulotView, DetailMahsulotView, CreateMahsulotView, DeleteMasulotView, UpdateMahsulotView,
+    SotuvchiView, DetailSotuvchiView, CreateSotuvchiView, DeleteSotuvchiView, UpdateSotuvchiView,
+    OluvchiView, DetailOluvchiView, CreateOluvchiView, DeleteOluvchiView, UpdateOluvchiView,
 )
 
 urlpatterns = [
@@ -20,4 +20,7 @@ urlpatterns = [
     path('oluvchilar/<int:pk>/delete/',DeleteOluvchiView.as_view(),name='delete_oluvchi'),
     path('sotuvchilar/<int:pk>/delete/',DeleteSotuvchiView.as_view(),name='delete_sotuvchi'),
     path('masulotlar/<int:pk>/delete/', DeleteMasulotView.as_view(), name='delete_mahsulot'),
+    path('oluvchilar/<int:pk>/update/', UpdateOluvchiView.as_view(), name='update_oluvchi'),
+    path('sotuvchilar/<int:pk>/update/', UpdateSotuvchiView.as_view(), name='update_sotuvchi'),
+    path('mahsulotlar/<int:pk>/update/', UpdateMahsulotView.as_view(), name='update_mahsulot'),
 ]

@@ -102,13 +102,7 @@ class CreateSotuvchiView(View):
         if form.is_valid():
             form.save()
         return redirect('sotuvchilar')
-        return render(
-            request,
-            'sotuvchi/create_sotuvchi.html',
-            {
-                "form": form,
-            }
-        )
+
 
 class OluvchiView(View):
     def get(self, request):
@@ -206,3 +200,77 @@ class DeleteSotuvchiView(View):
         sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
         sotuvchi.delete()
         return redirect('sotuvchilar')
+
+class UpdateOluvchiView(View):
+    def get(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
+        form = OluvchiForm(instance=oluvchi)
+        return render(
+            request,
+            'oluvchi/update_oluvchi.html',
+            {
+                'form': form,
+                'oluvchi': oluvchi,
+            }
+        )
+
+    def post(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
+        form = OluvchiForm(request.POST, request.FILES, instance=oluvchi)
+        if form.is_valid():
+            form.save()
+            return redirect("oluvchilar")
+
+class UpdateMahsulotView(View):
+    def get(self, request, pk):
+        mahsulot = get_object_or_404(Mahsulot, pk=pk)
+        form = Mahsulotform(instance=mahsulot)
+        return render(
+            request,
+            'mahsulot/update_mahsulot.html',
+            {
+                'form':form,
+                'mahsulot': mahsulot,
+            }
+        )
+
+    def post(self, request, pk):
+        mahsulot = get_object_or_404(Mahsulot, pk=pk)
+        form = Mahsulotform(request.POST, request.FILES, instance=mahsulot)
+        if form.is_valid():
+            form.save()
+            return redirect("mahsulotlar")
+
+
+class UpdateSotuvchiView(View):
+    def get(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        form = SotuvchiForm(instance=sotuvchi)
+        return render(
+            request,
+            'sotuvchi/update_sotuvchi.html',
+            {
+                'form': form,
+                'sotuvchi': sotuvchi,
+            }
+        )
+
+    def post(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        form = SotuvchiForm(
+            request.POST,
+            request.FILES,
+            instance=sotuvchi
+        )
+        if form.is_valid():
+            form.save()
+            return redirect("sotuvchilar")
+
+        return render(
+            request,
+            'sotuvchi/update_sotuvchi.html',
+            {
+                'form': form,
+                'sotuvchi': sotuvchi,
+            }
+        )
